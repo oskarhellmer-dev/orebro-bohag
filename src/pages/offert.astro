@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { company } from '../data/company';
+---
+<Layout
+  title="Begär gratis flyttoffert i Örebro | Örebro Bohagstransporter AB"
+  description="Skicka en kostnadsfri offertförfrågan för flytt, transport eller magasinering i Örebro. Vi återkommer normalt samma dag med pris inkl. 50 % RUT-avdrag."
+>
+  <section class="bg-ink-950 text-white py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <h1 class="font-heading font-extrabold text-3xl sm:text-5xl text-white leading-tight">
+          Begär gratis offert för din flytt i Örebro
+        </h1>
+        <p class="text-base text-paper-200 leading-relaxed">
+          Fyll i formuläret så återkommer vi normalt samma dag med ett tydligt prisförslag – alltid med 50 % RUT-avdrag direkt på fakturan.
+        </p>
+
+        <div class="bg-ink-900 border border-ink-700 rounded-xl p-5 space-y-3 text-sm">
+          <p class="font-heading font-bold text-white">Vill du prata direkt?</p>
+          <p class="text-paper-200/85">
+            Ring oss för snabb rådgivning eller akut flyttbokning i Örebro med omnejd.
+          </p>
+          <a href={company.phoneHref} class="inline-block font-heading font-extrabold text-xl text-amberbrand-500 hover:text-white tabular-nums">
+            {company.phoneDisplay}
+          </a>
+          <p class="text-xs text-paper-200/70">
+            E-post: <a href={`mailto:${company.email}`} class="underline">{company.email}</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <QuoteForm compact={false} />
+      </div>
+    </div>
+  </section>
+</Layout>

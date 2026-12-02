@@ -1,0 +1,202 @@
+---
+import { company } from '../data/company';
+
+interface Props {
+  compact?: boolean;
+  defaultService?: string;
+}
+
+const { compact = false, defaultService = 'Bohagsflytt' } = Astro.props;
+const formId = compact ? 'quote-form-hero' : 'quote-form-full';
+---
+<div class="bg-white rounded-2xl border border-paper-200 p-6 sm:p-8 shadow-sm">
+  <div class="mb-5">
+    <h2 class="font-heading font-bold text-xl sm:text-2xl text-ink-950">
+      {compact ? 'Få gratis prisförslag idag' : 'Berätta om din flytt i Örebro'}
+    </h2>
+    <p class="text-sm text-ink-700 mt-1">
+      Vi återkommer normalt samma dag med fast pris eller timpris inkl. 50 % RUT-avdrag.
+    </p>
+  </div>
+
+  <form id={formId} class="space-y-4 quote-form" novalidate>
+    <div class="grid sm:grid-cols-2 gap-3.5">
+      <div>
+        <label for={`${formId}-from`} class="block text-xs font-semibold text-ink-900 mb-1">
+          Flyttar från (adress/område) *
+        </label>
+        <input
+          id={`${formId}-from`}
+          name="from"
+          type="text"
+          required
+          placeholder="T.ex. Almby, Örebro"
+          class="w-full rounded-lg border border-paper-200 bg-paper-50 px-3.5 py-2.5 text-sm text-ink-950 placeholder:text-ink-500 focus:border-amberbrand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amberbrand-600/20"
+        />
+      </div>
+      <div>
+        <label for={`${formId}-to`} class="block text-xs font-semibold text-ink-900 mb-1">
+          Flyttar till (adress/område) *
+        </label>
+        <input
+          id={`${formId}-to`}
+          name="to"
+          type="text"
+          required
+          placeholder="T.ex. Adolfsberg, Örebro"
+          class="w-full rounded-lg border border-paper-200 bg-paper-50 px-3.5 py-2.5 text-sm text-ink-950 placeholder:text-ink-500 focus:border-amberbrand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amberbrand-600/20"
+        />
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-3.5">
+      <div>
+        <label for={`${formId}-service`} class="block text-xs font-semibold text-ink-900 mb-1">
+          Tjänst
+        </label>
+        <select
+          id={`${formId}-service`}
+          name="service"
+          class="w-full rounded-lg border border-paper-200 bg-paper-50 px-3.5 py-2.5 text-sm text-ink-950 focus:border-amberbrand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amberbrand-600/20"
+        >
+          <option value="Bohagsflytt" selected={defaultService === 'Bohagsflytt'}>Bohagsflytt (privat)</option>
+          <option value="Magasinering" selected={defaultService === 'Magasinering'}>Flytt + Magasinering</option>
+          <option value="Möbeltransport" selected={defaultService === 'Möbeltransport'}>Möbel- / Budtransport</option>
+          <option value="Företagsflytt" selected={defaultService === 'Företagsflytt'}>Kontors- / Företagsflytt</option>
+        </select>
+      </div>
+      <div>
+        <label for={`${formId}-size`} class="block text-xs font-semibold text-ink-900 mb-1">
+          Storlek / Önskat datum
+        </label>
+        <input
+          id={`${formId}-size`}
+          name="size"
+          type="text"
+          placeholder="T.ex. 3 rok, ca 15 maj"
+          class="w-full rounded-lg border border-paper-200 bg-paper-50 px-3.5 py-2.5 text-sm text-ink-950 placeholder:text-ink-500 focus:border-amberbrand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amberbrand-600/20"
+        />
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-3.5">
+      <div>
+        <label for={`${formId}-name`} class="block text-xs font-semibold text-ink-900 mb-1">
+          Ditt namn *
+        </label>
+        <input
+          id={`${formId}-name`}
+          name="name"
+          type="text"
+          required
+          placeholder="För- och efternamn"
+          class="w-full rounded-lg border border-paper-200 bg-paper-50 px-3.5 py-2.5 text-sm text-ink-950 placeholder:text-ink-500 focus:border-amberbrand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amberbrand-600/20"
+        />
+      </div>
+      <div>
+        <label for={`${formId}-contact`} class="block text-xs font-semibold text-ink-900 mb-1">
+          Telefon eller e-post *
+        </label>
+        <input
+          id={`${formId}-contact`}
+          name="contact"
+          type="text"
+          required
+          placeholder="070-XXX XX XX"
+          class="w-full rounded-lg border border-paper-200 bg-paper-50 px-3.5 py-2.5 text-sm text-ink-950 placeholder:text-ink-500 focus:border-amberbrand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amberbrand-600/20"
+        />
+      </div>
+    </div>
+
+    {!compact && (
+      <div>
+        <label for={`${formId}-notes`} class="block text-xs font-semibold text-ink-900 mb-1">
+          Övrig info (t.ex. våning, hiss, tunga möbler)
+        </label>
+        <textarea
+          id={`${formId}-notes`}
+          name="notes"
+          rows={3}
+          placeholder="Berätta gärna om det finns hiss, piano, förråd eller om ni behöver kartonger."
+          class="w-full rounded-lg border border-paper-200 bg-paper-50 px-3.5 py-2.5 text-sm text-ink-950 placeholder:text-ink-500 focus:border-amberbrand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amberbrand-600/20"
+        ></textarea>
+      </div>
+    )}
+
+    <p class="quote-error hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2" role="alert"></p>
+
+    <button
+      type="submit"
+      class="w-full bg-amberbrand-600 hover:bg-amberbrand-700 text-white font-bold text-sm sm:text-base py-3.5 px-6 rounded-xl transition-colors cursor-pointer"
+    >
+      Skicka offertförfrågan &rarr;
+    </button>
+
+    <p class="text-xs text-ink-500 text-center">
+      Kostnadsfri &amp; icke-bindande offert. Eller ring direkt på{' '}
+      <a href={company.phoneHref} class="font-semibold text-ink-900 underline tabular-nums">{company.phoneDisplay}</a>.
+    </p>
+  </form>
+
+  <div class="quote-success hidden bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-sm text-emerald-950 space-y-2">
+    <p class="font-heading font-bold text-base">Tack för din förfrågan!</p>
+    <p class="quote-summary text-emerald-900"></p>
+    <p class="text-xs text-emerald-800">
+      För snabbast möjliga svar kan du även skicka uppgifterna direkt via e-post eller ringa{' '}
+      <a href={company.phoneHref} class="font-bold underline tabular-nums">{company.phoneDisplay}</a>.
+    </p>
+    <a
+      href={`mailto:${company.email}`}
+      class="quote-mailto inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2 rounded-lg transition-colors mt-1"
+    >
+      Öppna i e-postprogram &rarr;
+    </a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.quote-form').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errorEl = form.querySelector<HTMLElement>('.quote-error');
+      const data = new FormData(form);
+      const from = String(data.get('from') || '').trim();
+      const to = String(data.get('to') || '').trim();
+      const name = String(data.get('name') || '').trim();
+      const contact = String(data.get('contact') || '').trim();
+      const service = String(data.get('service') || 'Bohagsflytt');
+      const size = String(data.get('size') || '').trim();
+      const notes = String(data.get('notes') || '').trim();
+
+      if (!from || !to || !name || !contact) {
+        if (errorEl) {
+          errorEl.textContent = 'Fyll i var du flyttar från/till, ditt namn samt telefon eller e-post.';
+          errorEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errorEl) errorEl.classList.add('hidden');
+
+      const container = form.parentElement;
+      const successBox = container?.querySelector<HTMLElement>('.quote-success');
+      const summaryEl = container?.querySelector<HTMLElement>('.quote-summary');
+      const mailtoEl = container?.querySelector<HTMLAnchorElement>('.quote-mailto');
+
+      if (summaryEl) {
+        summaryEl.textContent = `${name} (${contact}) — ${service} från ${from} till ${to}${size ? ` (${size})` : ''}.`;
+      }
+
+      if (mailtoEl) {
+        const subject = encodeURIComponent(`Offertförfrågan: ${service} (${from} -> ${to})`);
+        const body = encodeURIComponent(
+          `Namn: ${name}\nKontakt: ${contact}\nTjänst: ${service}\nFrån: ${from}\nTill: ${to}\nStorlek/Datum: ${size || '-'}\nÖvrigt: ${notes || '-'}`
+        );
+        mailtoEl.href = `mailto:info@orebrobohag.se?subject=${subject}&body=${body}`;
+      }
+
+      form.classList.add('hidden');
+      successBox?.classList.remove('hidden');
+    });
+  });
+</script>

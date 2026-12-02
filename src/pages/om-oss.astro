@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { company } from '../data/company';
+import { withBase } from '../utils/url';
+---
+<Layout
+  title="Om Örebro Bohagstransporter AB – 40+ års erfarenhet i Örebro"
+  description="Lär känna Örebro Bohagstransporter AB. Över 40 års erfarenhet av flytt, transport och magasinering i Örebro med omnejd. Full försäkring, F-skatt och yrkestrafiktillstånd."
+>
+  <section class="bg-ink-950 text-white py-14 sm:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-4">
+      <h1 class="font-heading font-extrabold text-3xl sm:text-5xl text-white leading-tight">
+        Över 40 års erfarenhet av flytt &amp; transport i Örebro
+      </h1>
+      <p class="text-base sm:text-lg text-paper-200 leading-relaxed max-w-2xl">
+        {company.name} är ett lokalt, familjenära flyttföretag som hjälpt örebroare och företag i över fyra decennier med personlig service, punktlighet och trygg hantering.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-6 space-y-5">
+      <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-ink-950">
+        Trygghet, tillstånd och riktiga flyttbilar
+      </h2>
+      <p class="text-ink-700 leading-relaxed">
+        När du lämnar över nycklarna till ditt hem vill du veta vilka som dyker upp. Hos oss får du rutinerad personal, ordentlig utrustning med bärselar och rena flyttfiltar – aldrig slarv eller dolda avgifter.
+      </p>
+      <dl class="grid sm:grid-cols-2 gap-4 pt-4 border-t border-paper-200 text-sm">
+        <div>
+          <dt class="text-ink-500 text-xs">Företagsnamn</dt>
+          <dd class="font-bold text-ink-950 mt-0.5">{company.name}</dd>
+        </div>
+        <div>
+          <dt class="text-ink-500 text-xs">Organisationsnummer</dt>
+          <dd class="font-bold text-ink-950 mt-0.5 tabular-nums">{company.orgNr}</dd>
+        </div>
+        <div>
+          <dt class="text-ink-500 text-xs">Adress</dt>
+          <dd class="font-bold text-ink-950 mt-0.5">{company.address}</dd>
+        </div>
+        <div>
+          <dt class="text-ink-500 text-xs">Tillstånd &amp; Skatt</dt>
+          <dd class="font-bold text-ink-950 mt-0.5">Yrkestrafiktillstånd, F-skatt &amp; Ansvarsförsäkring</dd>
+        </div>
+      </dl>
+
+      <div class="pt-4 flex flex-wrap gap-3">
+        <a href={withBase('/offert/')} class="inline-flex items-center gap-2 bg-amberbrand-600 hover:bg-amberbrand-700 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors">
+          Begär gratis offert &rarr;
+        </a>
+        <a href={company.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-paper-200 bg-white hover:border-ink-900 text-ink-950 font-bold text-sm px-5 py-3 rounded-xl transition-colors">
+          Se Google-omdömen &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      <img
+        src={withBase('/images/ob-flyttbil.webp')}
+        alt="Örebro Bohagstransporter AB flyttbil"
+        class="w-full h-auto rounded-2xl object-cover border border-paper-200"
+        width="800"
+        height="533"
+      />
+    </div>
+  </section>
+</Layout>

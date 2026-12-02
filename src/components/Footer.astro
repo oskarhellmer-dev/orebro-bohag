@@ -1,0 +1,66 @@
+---
+import { company } from '../data/company';
+import { withBase } from '../utils/url';
+---
+<footer class="bg-ink-950 text-paper-200 mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-10 md:grid-cols-4">
+    <div class="md:col-span-2 space-y-4">
+      <div class="inline-block bg-white rounded-lg p-2">
+        <img
+          src={withBase('/images/ob-logo.webp')}
+          alt={company.name}
+          class="h-9 w-auto object-contain"
+          width="140"
+          height="36"
+        />
+      </div>
+      <p class="text-sm text-paper-200/85 max-w-md leading-relaxed">
+        {company.name} hjälper privatpersoner och företag i Örebro med omnejd med bohagsflytt, möbeltransport och trygg magasinering – med över 40 års erfarenhet.
+      </p>
+      <div class="text-xs text-paper-200/75 space-y-1 tabular-nums">
+        <p><strong class="text-white">Adress:</strong> {company.address}</p>
+        <p><strong class="text-white">Org.nr:</strong> {company.orgNr} • Godkänd för F-skatt &amp; Yrkestrafiktillstånd</p>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-heading font-bold text-white text-base mb-4">Tjänster i Örebro</h3>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href={withBase('/flyttfirma-orebro/')} class="hover:text-white underline-offset-4 hover:underline">Flyttfirma Örebro</a></li>
+        <li><a href={withBase('/magasinering-orebro/')} class="hover:text-white underline-offset-4 hover:underline">Magasinering Örebro</a></li>
+        <li><a href={withBase('/mobeltransport-orebro/')} class="hover:text-white underline-offset-4 hover:underline">Möbel- &amp; budtransport</a></li>
+        <li><a href={withBase('/kontorsflytt-orebro/')} class="hover:text-white underline-offset-4 hover:underline">Kontors- &amp; företagsflytt</a></li>
+        <li><a href={withBase('/offert/')} class="hover:text-white underline-offset-4 hover:underline">Begär gratis offert</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-heading font-bold text-white text-base mb-4">Kontakt</h3>
+      <ul class="space-y-2.5 text-sm tabular-nums">
+        <li>
+          <a href={company.phoneHref} class="text-amberbrand-500 font-bold hover:text-white transition-colors">
+            {company.phoneDisplay}
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${company.email}`} class="hover:text-white underline-offset-4 hover:underline">
+            {company.email}
+          </a>
+        </li>
+        <li><a href={withBase('/om-oss/')} class="hover:text-white underline-offset-4 hover:underline">Om företaget</a></li>
+        <li>
+          <a href={company.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="hover:text-white underline-offset-4 hover:underline">
+            Se oss på Google Maps &rarr;
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-ink-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-paper-200/70">
+      <span>&copy; {new Date().getFullYear()} {company.name}. Alla rättigheter förbehållna.</span>
+      <span>50 % RUT-avdrag direkt på fakturan</span>
+    </div>
+  </div>
+</footer>
