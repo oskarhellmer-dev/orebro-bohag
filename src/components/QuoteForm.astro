@@ -133,8 +133,14 @@ const formId = compact ? 'quote-form-hero' : 'quote-form-full';
     </button>
 
     <p class="text-xs text-ink-500 text-center">
-      Kostnadsfri &amp; icke-bindande offert. Eller ring direkt på{' '}
-      <a href={company.phoneHref} class="font-semibold text-ink-900 underline tabular-nums">{company.phoneDisplay}</a>.
+      {compact ? (
+        <>Kostnadsfri &amp; icke-bindande offert &ndash; svar normalt samma dag.</>
+      ) : (
+        <>
+          Kostnadsfri &amp; icke-bindande offert. Eller ring direkt på{' '}
+          <a href={company.phoneHref} class="font-semibold text-ink-900 underline tabular-nums">{company.phoneDisplay}</a>.
+        </>
+      )}
     </p>
   </form>
 

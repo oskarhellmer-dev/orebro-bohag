@@ -103,8 +103,11 @@ const finalSchema = schema || defaultSchema;
     </main>
     <Footer />
 
-    <!-- Sticky mobil-bar för direkt samtal eller offert -->
-    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-ink-950 border-t border-ink-700 px-3 py-2.5 shadow-lg">
+    <!-- Sticky mobil-bar för direkt samtal eller offert (visas efter scroll) -->
+    <div
+      id="mobileStickyBar"
+      class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-ink-950/95 backdrop-blur-md border-t border-ink-700 px-3 py-2.5 shadow-lg translate-y-full opacity-0 pointer-events-none transition-all duration-300"
+    >
       <div class="grid grid-cols-2 gap-2.5 max-w-lg mx-auto">
         <a
           href={company.phoneHref}
@@ -126,5 +129,20 @@ const finalSchema = schema || defaultSchema;
         </a>
       </div>
     </div>
+
+    <script is:inline>
+      (() => {
+        const bar = document.getElementById('mobileStickyBar');
+        if (!bar) return;
+        const toggleBar = () => {
+          const show = window.scrollY > 360;
+          bar.classList.toggle('translate-y-full', !show);
+          bar.classList.toggle('opacity-0', !show);
+          bar.classList.toggle('pointer-events-none', !show);
+        };
+        window.addEventListener('scroll', toggleBar, { passive: true });
+        toggleBar();
+      })();
+    </script>
   </body>
 </html>
